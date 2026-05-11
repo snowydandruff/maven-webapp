@@ -1,0 +1,26 @@
+---
+- hosts: webserver
+
+  tasks:
+
+    - name: Stop Tomcat
+      shell: /opt/tomcat/bin/shutdown.sh
+
+    - name: Remove old WAR
+      file:
+        path: /opt/tomcat/webapps/maven-webapp.war
+        state: absent
+
+    - name: Remove old expanded folder
+      file:
+        path: /opt/tomcat/webapps/maven-webapp
+        state: absent
+
+    - name: Copy WAR from Jenkins workspace
+      copy:
+        src: /var/lib/jenkins/workspace/maven-webapp-pipeline/target/maven-webapp.war
+        dest: /opt/tomcat/webapps/maven-webapp.war
+        remote_src: yes
+
+    - name: Start Tomcat
+      shell: /opt/tomcat/bin/startup.sh
