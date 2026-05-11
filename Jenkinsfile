@@ -34,9 +34,9 @@ pipeline {
             }
         }
 
-        stage('Success') {
+        stage('Deployment Success') {
             steps {
-                echo 'Deployment Successful!'
+                echo 'Web Application deployed successfully!'
             }
         }
     }

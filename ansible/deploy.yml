@@ -18,7 +18,7 @@
 
     - name: Copy WAR from Jenkins workspace
       copy:
-        src: /var/lib/jenkins/workspace/maven-webapp-pipeline/target/maven-webapp.war
+        src: /var/snap/jenkins/5023/workspace/maven-webapp-pipeline/target/maven-webapp.war
         dest: /opt/tomcat/webapps/maven-webapp.war
         remote_src: yes
 
